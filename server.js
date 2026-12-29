@@ -11,6 +11,10 @@ const FILES = {
   '/index.html': ['index.html', 'text/html; charset=utf-8'],
   '/aset.js': ['aset.js', 'text/javascript; charset=utf-8'],
   '/three.min.js': ['three.min.js', 'text/javascript; charset=utf-8'],
+  '/manifest.json': ['manifest.json', 'application/manifest+json; charset=utf-8'],
+  '/ikon-180.png': ['ikon-180.png', 'image/png'],
+  '/ikon-192.png': ['ikon-192.png', 'image/png'],
+  '/ikon-512.png': ['ikon-512.png', 'image/png'],
 };
 const cache = {};
 function ambil(nama) {

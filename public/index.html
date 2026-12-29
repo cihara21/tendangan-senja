@@ -4,13 +4,21 @@
 <meta charset="utf-8">
 <title>Tendangan Senja</title>
 <meta name="claude:search" content="Game sepak bola anime di browser. Pemain mengendalikan Cihara dan Senja FC lewat turnamen lima lawan, dengan operan, tekel, sundulan, gocekan, jurus dan cut-in sinematik. Tampilan 3D dengan langit foto, lapangan basah memantul dan tiga kamera. Ada duel 1 lawan 1 di satu laptop, dan mabar online lewat kode room bila dipasang di server. Anime soccer arcade game, retro console football, special shots, keyboard and touch.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14233b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Senja">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700&family=Dela+Gothic+One&display=swap">
 <style>
-:root{color-scheme:dark;--ink:#14233b;--sun:#ffcf4a;--red:#e8372c;--pale:#fff6e2}
+:root{color-scheme:dark;--at:env(safe-area-inset-top,0px);--ar:env(safe-area-inset-right,0px);--ab:env(safe-area-inset-bottom,0px);--al:env(safe-area-inset-left,0px);--ink:#14233b;--sun:#ffcf4a;--red:#e8372c;--pale:#fff6e2}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--ink);color:var(--pale);font:500 17px/1.4 "Barlow Semi Condensed","Arial Narrow",sans-serif;overflow:hidden;display:flex;flex-direction:column;touch-action:none;user-select:none;-webkit-user-select:none}
+body{position:fixed;inset:0;overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;margin:0;background:var(--ink);color:var(--pale);font:500 17px/1.4 "Barlow Semi Condensed","Arial Narrow",sans-serif;overflow:hidden;display:flex;flex-direction:column;touch-action:none;user-select:none;-webkit-user-select:none}
 h1,h2{font:400 40px/1.05 "Dela Gothic One","Arial Black",sans-serif;margin:0}
 button{font:700 17px/1 "Barlow Semi Condensed","Arial Narrow",sans-serif;min-height:44px;border:0;border-radius:6px;padding:0 18px;color:var(--ink);background:var(--pale);cursor:pointer}
 button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
@@ -21,7 +29,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 <style>
 #stage{background:linear-gradient(#4f86c4,#ffe2ae 70%,#3d6a2a 70%);position:relative;flex:1;min-height:0;overflow:hidden}
 #cv,#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
-#hud{position:absolute;inset:8px 8px auto;display:flex;gap:8px;justify-content:center;align-items:flex-start;pointer-events:none}
+#hud{position:absolute;inset:calc(8px + var(--at)) calc(8px + var(--ar)) auto calc(8px + var(--al));display:flex;gap:8px;justify-content:center;align-items:flex-start;pointer-events:none}
 #hud[hidden]{display:none}
 #board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);width:min(520px,100%);background:var(--ink);border-radius:6px;overflow:hidden}
 .side{padding:6px 10px;font-weight:700;line-height:1.15}
@@ -35,7 +43,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 #sc{font:400 24px/1.1 "Dela Gothic One",sans-serif;white-space:nowrap}
 #ck{font-size:14px;font-weight:700}
 #hud button{pointer-events:auto;padding:0 12px;font-size:15px}
-#menu{position:absolute;inset:0;display:flex;align-items:center;padding:20px max(5vw,16px);overflow-y:auto;touch-action:pan-y}
+#menu{position:absolute;inset:0;display:flex;align-items:center;padding:max(20px,var(--at)) max(5vw,16px,var(--ar)) max(20px,var(--ab)) max(5vw,16px,var(--al));overflow-y:auto;touch-action:pan-y}
 #menu[hidden]{display:none}
 #menu>div{margin:auto 0;max-width:470px;width:100%}
 #menu.solid{background:rgba(20,35,59,.93)}
@@ -67,7 +75,7 @@ button[aria-pressed=true]{background:var(--sun)}
 .pip{display:flex;gap:4px}.pip i{width:14px;height:14px;background:#3a4a66;border-radius:2px}.pip i.on{background:var(--sun)}
 #pad{display:none}
 @media(pointer:coarse){
- #pad{display:block;position:absolute;inset:auto 0 0;height:190px;pointer-events:none;z-index:2}
+ #pad{display:block;position:absolute;inset:auto var(--ar) var(--ab) var(--al);height:190px;pointer-events:none;z-index:2}
   #du{display:none}
  #pad.off{display:none}
  #joy{position:absolute;left:18px;bottom:22px;width:130px;height:130px;border-radius:50%;background:rgba(20,35,59,.45);border:3px solid rgba(255,246,226,.6);pointer-events:auto}
@@ -75,7 +83,8 @@ button[aria-pressed=true]{background:var(--sun)}
  #pad button{position:absolute;width:68px;height:68px;border-radius:50%;padding:0;pointer-events:auto;opacity:.93;font-size:16px}
  #bA{right:84px;bottom:12px}#bB{right:10px;bottom:62px;background:var(--red);color:#fff}#bC{right:84px;bottom:112px;background:var(--sun)}#bD{right:158px;bottom:62px;background:#8fdcec}
 }
-@media(pointer:coarse) and (orientation:portrait){#pad{position:relative;flex:none;height:210px}#pad.off{display:none}}
+@media(pointer:coarse) and (orientation:portrait){#pad{position:relative;inset:auto;flex:none;height:210px;margin-bottom:var(--ab)}#pad.off{display:none}}
+.langkah{margin:12px 0;padding-left:1.4em}.langkah li{margin:9px 0}
 @media(max-width:520px){#hud{flex-wrap:wrap}.vs{grid-template-columns:90px minmax(0,1fr)}h2{font-size:30px}.keys{font-size:15px}}
 @media(orientation:portrait){#menu.title{background:linear-gradient(rgba(28,14,44,.66),rgba(28,14,44,0) 46%);align-items:flex-start}#menu.title>div{margin:5vh 0 0}}
 @media(max-height:430px){#menu>div{font-size:15px}h2{font-size:26px}#menu.title h1{font-size:36px}}
@@ -185,7 +194,7 @@ const slot=()=>({ctl:null,cs:0,ch:0,buf:null,hp:0,ha:null}),hum=t=>!G.auto&&(t==
 const kSpd=t=>G.duel?1.04:t?G.foe.spd:1+S.up[0]*.025,kSht=t=>G.duel?4:t?G.foe.sht:S.up[1]*4,kGk=t=>G.duel?96:t?G.foe.gk:92+S.up[3]*5,kRbt=t=>G.duel?1.1:t?G.foe.ag:1+S.up[2]*.12,kTkl=t=>G.duel?.08:t?(G.foe.ag-1)*.18:S.up[2]*.05,nmT=t=>G.duel&&G.duel.net?NET.nm[t]:G.duel?`${G.T[t].name} (P${t+1})`:G.T[t].name;
 function newMatch(duel){if(!ready){setTimeout(()=>newMatch(duel),150);return}duel=duel&&duel.lv!=null?duel:null;const lv=duel?duel.lv:S.lv,f=FOE[lv];lepas();G={ck:0,duel,u:[slot(),slot()],sk:lv,foe:f,T:[HOME,foeTeam(f)],P:[],b:{x:800,y:450,z:0,vx:0,vy:0,vz:0,ay:0,own:null,shot:null,recv:null,last:0,tr:[]},sc:[0,0],sp:duel?[35,35]:[35,20],gd:[100,100],half:0,t:0,st:'play',tm:0,cam:800,cy:0,msg:'',mt:0,fx:[],slow:0,paused:false,over:false,cheer:0,shake:0,gold:false,dec:0,ph:0};for(const k of['ctl','cs','ch','buf','hp','ha'])Object.defineProperty(G,k,{get(){return this.u[0][k]},set(v){this.u[0][k]=v}});
  for(let t=0;t<2;t++)for(let i=0;i<7;i++)G.P.push({t,i,gk:i===0,c:G.T[t].P[i],x:0,y:0,vx:0,vy:0,fx:dirOf(t),fy:0,st:'run',tm:0,cd:0,ph:R()*6,inv:0});
- kickoff(0);$('hn').textContent=nmT(0);$('on').textContent=nmT(1);$('hud').hidden=false;$('menu').hidden=true;$('pad').classList.remove('off');size();say('Mulai!',1.2);sfx.whistle()}
+ kickoff(0);$('hn').textContent=nmT(0);$('on').textContent=nmT(1);$('hud').hidden=false;$('menu').hidden=true;$('pad').classList.remove('off');size();mendatar(true);nyala();say('Mulai!',1.2);sfx.whistle()}
 const team=t=>G.P.filter(p=>p.t===t);
 function kickoff(t){for(const p of G.P){const f=FORM[p.i];let hx=f[0]*.72;if(p.i>4)hx=p.t===t?.43:.36;p.x=p.t?FW-hx*FW:hx*FW;p.y=f[1]*FH;p.st='run';p.tm=p.cd=p.inv=0;p.vx=p.vy=0;p.fx=dirOf(p.t);p.fy=0}
  const p=team(t)[5];p.x=800-dirOf(t)*14;p.y=450;give(p);p.inv=.7;G.cam=800;G.st='wait';G.tm=.9}
@@ -778,11 +787,24 @@ function overlayCut(){c.clearRect(0,0,VW,VH);const u=G.cut,p=u.p,t=u.t,b=VH*.085
   yy_((online()?(t===saya?'Kamu: ':NET.nm[t]+': '):n>1?`P${t+1}: `:'')+(h!==null?['Meleset','Bagus!','Sempurna!'][h]:n>1?(sr?'perkuat tembakan':'bantu kiper'):sr?'Tekan tombol aksi di zona kuning':'Tekan tombol aksi di zona kuning untuk bantu kiper'),x+W/2,yy+41)}}
 const t_=u=>u.t;
 
+/* ---------- layar penuh ----------
+ Android, iPad dan laptop: lewat tombol. iPhone tidak mengizinkannya, jadi game dipasang sebagai ikon di layar utama. */
+const DOK=document.documentElement,mintaFs=DOK.requestFullscreen||DOK.webkitRequestFullscreen,HP=matchMedia('(pointer:coarse)').matches,adaFs=!!mintaFs&&(document.fullscreenEnabled||document.webkitFullscreenEnabled)&&!/iPhone|iPod/.test(navigator.userAgent),sedangFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement),terpasang=()=>navigator.standalone===true||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches&&!sedangFs();
+const masukFs=()=>{try{const p=mintaFs.call(DOK,{navigationUI:'hide'});if(p&&p.catch)p.catch(()=>{})}catch(e){}},keluarFs=()=>{try{const p=(document.exitFullscreen||document.webkitExitFullscreen).call(document);if(p&&p.catch)p.catch(()=>{})}catch(e){}};
+const mendatar=y=>{try{const o=screen.orientation;if(!HP||!o)return;if(y){if(o.lock&&(sedangFs()||terpasang())){const p=o.lock('landscape');if(p&&p.catch)p.catch(()=>{})}}else if(o.unlock)o.unlock()}catch(e){}};
+let jaga=null;const nyala=async()=>{try{if(HP&&G&&!document.hidden&&navigator.wakeLock&&(!jaga||jaga.released))jaga=await navigator.wakeLock.request('screen')}catch(e){}};document.addEventListener('visibilitychange',nyala);
+const tombolFs=()=>terpasang()||!adaFs&&(!/iPhone|iPod/.test(navigator.userAgent)||window.top!==window)?'':`<button id="fs">${sedangFs()?'Keluar layar penuh':'Layar penuh'}</button>`;
+const pasangFs=balik=>on('fs',()=>{if(!adaFs){caraPasang(balik);return}OPT.fs=!sedangFs();saveOpt();OPT.fs?masukFs():keluarFs()});
+for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>{const b=$('fs');if(b)b.textContent=sedangFs()?'Keluar layar penuh':'Layar penuh';if(sedangFs()&&G)mendatar(true);size()});
+/* di HP, tombol mulai sekaligus membuka layar penuh, kecuali pemain pernah mematikannya */
+$('menu').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&HP&&adaFs&&OPT.fs!==false&&!sedangFs()&&!terpasang()&&/^(go|mk|jn)$/.test(b.id))masukFs()},true);
+function caraPasang(balik){show(`<h2>Main layar penuh</h2><p>iPhone tidak mengizinkan situs membuka layar penuh sendiri. Pasang gamenya di layar utama, nanti terbuka tanpa bilah alamat.</p><ol class="langkah"><li>Ketuk tombol <b>Bagikan</b>, gambar kotak dengan panah ke atas. Kalau tidak terlihat, buka dulu menu titik tiga.</li><li>Gulir ke bawah, pilih <b>Tambah ke Layar Utama</b> atau <b>Add to Home Screen</b>.</li><li>Ketuk <b>Tambah</b>, lalu buka game dari ikon <b>Senja</b>.</li></ol><p>Progres turnamen di ikon itu mulai dari awal. Untuk mabar dari ikon, masuk room dengan kode 5 huruf.</p><button class="main" id="bk">Kembali</button>`);on('bk',balik)}
+
 /* ---------- menu ---------- */
 const M=$('menu');function show(h,cls){M.className=cls||'solid';M.hidden=false;M.innerHTML='<div>'+h+'</div>';M.scrollTop=0;$('pad').classList.add('off');size();const b=M.querySelector('.main');if(b)b.focus({preventScroll:true})}
 const on=(i,f)=>{const e=$(i);if(e)e.onclick=()=>{audio();f()}};
 function resume(){M.hidden=true;$('pad').classList.remove('off');G.paused=false;lepas();size()}
-function home(){G=null;$('hud').hidden=true;const f=S.lv>0||S.win;show(`<h1>Tendangan Senja</h1><p>Bawa Senja FC melewati lima lawan, dari lapangan kampung sampai final dunia.</p><div class="row"><button class="main" id="go">${f?'Lanjut turnamen':'Mulai turnamen'}</button><button id="ol">Mabar online</button><button id="du">Duel satu laptop</button><button id="how">Cara main</button>${f?'<button id="new">Ulang dari awal</button>':''}</div>`,'title');on('go',versus);on('ol',menuOnline);on('du',()=>duelMenu());on('how',()=>how(home));on('new',()=>{S={lv:0,up:[0,0,0,0],pt:0,win:0};save();versus()})}
+function home(){G=null;$('hud').hidden=true;const f=S.lv>0||S.win;show(`<h1>Tendangan Senja</h1><p>Bawa Senja FC melewati lima lawan, dari lapangan kampung sampai final dunia.</p><div class="row"><button class="main" id="go">${f?'Lanjut turnamen':'Mulai turnamen'}</button><button id="ol">Mabar online</button><button id="du">Duel satu laptop</button><button id="how">Cara main</button>${tombolFs()}${f?'<button id="new">Ulang dari awal</button>':''}</div>`,'title');mendatar(false);pasangFs(home);on('go',versus);on('ol',menuOnline);on('du',()=>duelMenu());on('how',()=>how(home));on('new',()=>{S={lv:0,up:[0,0,0,0],pt:0,win:0};save();versus()})}
 const KEYS=`<div class="keys"><b>Tombol</b><b>Saat pegang bola</b><b>Saat bertahan</b>
 <span>Panah / WASD</span><span>Gerak dan arah bidikan</span><span>Gerak</span>
 <span>J atau Z</span><span>Oper, tahan untuk umpan lambung</span><span>Tekel</span>
@@ -881,7 +903,7 @@ const UN=['Kecepatan','Tembakan','Tekel','Kiper'];
 const ups=()=>`<p style="margin-bottom:0">Latihan tim: ${S.pt} poin tersisa</p><div class="up">${UN.map((n,i)=>`<span>${n}</span><span class="pip">${[0,1,2,3,4,5].map(j=>`<i class="${j<S.up[i]?'on':''}"></i>`).join('')}</span><button data-u="${i}" aria-label="Tambah ${n}" ${S.pt<1||S.up[i]>5?'disabled':''}>+</button>`).join('')}</div>`;
 function bindUps(re){M.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const i=+b.dataset.u;if(S.pt>0&&S.up[i]<6){S.up[i]++;S.pt--;save();sfx.ok();re()}})}
 const lanjut=()=>{if(online()){kirim({t:'lanjut'});NET.snaps=[]}resume()};
-function pause(dari){if(!G||G.over||G.paused)return;G.paused=true;if(online()&&!dari)kirim({t:'jeda'});show(`<h2>${dari?esc(NET.nm[1-saya])+' menjeda laga':'Jeda'}</h2>${G.duel&&!online()?KEYSD:KEYS}<div class="row"><button class="main" id="go">Lanjut</button><button id="cm">Kamera: ${CAMN[OPT.cam]}</button><button id="ql">Grafis: ${QN[OPT.q]}</button><button id="bn">${bones?'Sembunyikan rangka':'Lihat rangka'}</button><button id="hm">Keluar ke menu</button></div>`);on('go',lanjut);on('bn',()=>{bones=!bones;lanjut()});on('cm',()=>{OPT.cam=(OPT.cam+1)%3;saveOpt();$('cm').textContent='Kamera: '+CAMN[OPT.cam]});on('ql',()=>{OPT.q=(OPT.q+2)%3;OPT.auto=false;saveOpt();if(V3)V3.setQ();$('ql').textContent='Grafis: '+QN[OPT.q]});if(!V3)$('cm').hidden=$('ql').hidden=true;on('hm',()=>online()?tinggalkan():home())}
+function pause(dari){if(!G||G.over||G.paused)return;G.paused=true;if(online()&&!dari)kirim({t:'jeda'});show(`<h2>${dari?esc(NET.nm[1-saya])+' menjeda laga':'Jeda'}</h2>${G.duel&&!online()?KEYSD:KEYS}<div class="row"><button class="main" id="go">Lanjut</button><button id="cm">Kamera: ${CAMN[OPT.cam]}</button><button id="ql">Grafis: ${QN[OPT.q]}</button><button id="bn">${bones?'Sembunyikan rangka':'Lihat rangka'}</button>${adaFs?tombolFs():''}<button id="hm">Keluar ke menu</button></div>`);pasangFs(home);on('go',lanjut);on('bn',()=>{bones=!bones;lanjut()});on('cm',()=>{OPT.cam=(OPT.cam+1)%3;saveOpt();$('cm').textContent='Kamera: '+CAMN[OPT.cam]});on('ql',()=>{OPT.q=(OPT.q+2)%3;OPT.auto=false;saveOpt();if(V3)V3.setQ();$('ql').textContent='Grafis: '+QN[OPT.q]});if(!V3)$('cm').hidden=$('ql').hidden=true;on('hm',()=>online()?tinggalkan():home())}
 function half(){G.paused=true;if(online()&&NET.tuan)kirim({t:'babak',a:G.sc[0],b:G.sc[1]});show(`<h2>Babak pertama selesai</h2><p>${esc(nmT(0))} ${G.sc[0]} - ${G.sc[1]} ${esc(nmT(1))}</p><button class="main" id="go">Mulai babak kedua</button>`);on('go',()=>{lanjut();sfx.whistle()})}
 function finish(){G.over=G.paused=true;if(G.duel){const d=G.duel,w=G.sc[0]>G.sc[1]?0:1;if(d.net){if(NET.tuan)kirim({t:'akhir',a:G.sc[0],b:G.sc[1]});show(`<h2>${w===saya?'Kamu menang!':esc(NET.nm[w])+' menang'}</h2><p>${esc(nmT(0))} ${G.sc[0]} - ${G.sc[1]} ${esc(nmT(1))}</p><div class="row"><button class="main" id="go">Tanding ulang</button><button id="tm">Ganti tim</button><button id="hm">Keluar dari room</button></div>`);on('go',()=>{if(NET.tuan)mulaiNet();else{kirim({t:'ulang'});$('go').textContent='Menunggu...'}});on('tm',()=>{kirim({t:'lobi'});G=null;lobi()});on('hm',tinggalkan);return}show(`<h2>Pemain ${w+1} menang!</h2><p>${nmT(0)} ${G.sc[0]} - ${G.sc[1]} ${nmT(1)}</p><div class="row"><button class="main" id="go">Tanding ulang</button><button id="tm">Ganti tim</button><button id="hm">Menu utama</button></div>`);on('go',()=>newMatch(d));on('tm',duelMenu);on('hm',home);return}const w=G.sc[0]>G.sc[1],s=`Senja FC ${G.sc[0]} - ${G.sc[1]} ${G.foe.name}`;S.pt+=w?3:1;
  if(w&&S.lv===4){S.win=1;S.lv=0;save();show(`<h2>Juara dunia!</h2><p>${s}</p><p>Lima lawan tumbang. Turnamen bisa diulang dengan tim yang sudah terlatih ini.</p><button class="main" id="go">Menu utama</button>`);on('go',home);return}
