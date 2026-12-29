@@ -1,0 +1,10 @@
+{
+  "name": "tendangan-senja-online",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Server mabar Tendangan Senja",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" }
+}
