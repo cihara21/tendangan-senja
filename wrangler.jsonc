@@ -1,0 +1,10 @@
+{
+  // Pengaturan Cloudflare Workers untuk Tendangan Senja.
+  // "name" harus sama dengan nama Worker di dashboard Cloudflare.
+  "name": "tendangan-senja",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" },
+  "durable_objects": { "bindings": [{ "name": "LOBI", "class_name": "Lobi" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Lobi"] }]
+}
